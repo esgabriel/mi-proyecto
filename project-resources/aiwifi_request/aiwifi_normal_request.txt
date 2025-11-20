@@ -1,0 +1,26 @@
+$result = [
+            'values' => [
+                'user' => [
+                    'name' => $this->guest->name,
+                    'email' => $this->guest->email,
+                    'mac' => $this->device->mac,
+                    'phone' => $this->guest->phone,
+                    'birthdate' => optional($this->guest->birthday)->format('Y-m-d'),
+                    'gender' => $this->guest->formatted_sex,
+                    'postal_code' => $this->guest->postal_code,
+                ],
+                'connection' => [
+                    'brandId' => $this->brand->id,
+                    'brandName' => $this->brand->name,
+                    'locationId' => $this->location->id,
+                    'locationName' => $this->location->name,
+                    'nodeId' => $this->node->id,
+                    'nodeName' => $this->node->name,
+                    'nodeMac' => Node::where('id', $this->node->id)->value('mac'),
+                    'campaignId' => $this->campaign->id,
+                    'campaignName' => $this->campaign->name,
+                ],
+            ],
+            'eventId' => $this->eventId,
+            'APIClient' => 'aiwifi',
+        ];

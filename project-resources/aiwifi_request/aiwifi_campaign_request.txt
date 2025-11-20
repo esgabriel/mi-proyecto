@@ -1,0 +1,28 @@
+{
+  "values" : {
+    "user" : {
+      "name" : "mary",
+      "email" : "mary@example.com",
+      "mac" : "2C:0E:3D:FD:9F:05",
+      "phone" : "+551234567890",
+      "birthdate" : "1990-01-01",
+      "gender" : "Femenino",
+      "postal_code" : "12345"
+    },
+    "connection" : {
+      "locationId" : 541,
+      "locationName" : "Cumque et aut.",
+      "nodeId" : 496,
+      "nodeMac" : "00:0B:82:8B:57:D4",
+      "campaignId" : 433,
+      "campaignName" : "rating campaign"
+    },
+    "campaign" : {
+      "question" : "¿Qué le parece nuestro servicio de Wifi?",
+      "rating" : 5,
+      "comment" : "Increíble"
+    }
+  },
+  "eventId" : 10,
+  "APIClient" : "aiwifi"
+}

@@ -1,0 +1,50 @@
+#Yaml github action
+name: Deploying staging
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  deploy:
+    timeout-minutes: 3
+
+    name: Deploy hangar to staging
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository checkout
+        uses: actions/checkout@v2
+
+      - name: Execute deploy using ssh
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USER }}
+          key: ${{ secrets.STAGING_KEY }}
+
+          script: |
+            cd /var/www/html/hangar
+            git checkout -- .
+            git checkout staging
+            git pull origin staging
+            sudo rm -rf public/admin/css/
+            sudo rm -rf public/admin/js/
+            sudo rm storage/debugbar/*.json
+            echo "RUN Composer"
+            composer install
+            composer update
+            echo "RUN Migrations"
+            php artisan migrate
+            echo "Install node modules"
+            npm install
+            echo "Build mix"
+            npm run prod
+            echo "Clear cache"
+            php artisan route:clear
+            php artisan cache:clear
+            php artisan config:clear
+            php artisan view:clear
+
+            echo "Finish :D"

@@ -1,0 +1,51 @@
+version: '3'
+
+networks:
+    laravel:
+
+services:
+    nginx:
+        image: library/nginx:stable
+        container_name: hangar-nginx
+        ports:
+            - "8088:80"
+        volumes:
+            - .:/var/www/html
+            - ./docker-config/nginx/default.conf:/etc/nginx/conf.d/default.conf
+        depends_on:
+            - php
+            - mysql
+        networks:
+            - laravel
+
+    mysql:
+        image: mariadb
+        container_name: hangar-mysql
+        restart: unless-stopped
+        tty: true
+        ports:
+            - "4306:3306"
+        volumes:
+            - ./mysql:/var/lib/mysql
+        environment:
+            MARIADB_DATABASE: homestead
+            MARIADB_USER: homestead
+            MARIADB_PASSWORD: secret
+            MARIADB_ROOT_PASSWORD: secret
+            SERVICE_TAGS: dev
+            SERVICE_NAME: mysql
+
+        networks:
+            - laravel
+
+    php:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: hangar-php
+        volumes:
+            - .:/var/www/html
+        ports:
+            - "9010:9000"
+        networks:
+            - laravel

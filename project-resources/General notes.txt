@@ -1,0 +1,175 @@
+Delete registers
+delete from data_source_register_details where data_source_register_id in ( select id from data_source_registers where data_source_id = 3 )
+delete from data_source_registers where data_source_id = 3
+
+
+Review this code -> https://github.com/rockscripts/Zona-Wifi-Social
+
+https://jamesdordoy.github.io/laravel-vue-datatable/
+https://vuejsexamples.com/a-vue-js-datatable-component-for-laravel-that-works-with-bootstrap/
+https://jamesdordoy.github.io/laravel-vue-datatable/examples/injecting-dynamic-components
+
+Typeform Data demo
+"AQUI_VA_EL_TOKEN"
+id form: VoTwl2bL
+
+  Qry detail collector
+select
+
+cc.id as 'id',
+cc.customer_id as 'customer_id',
+MAX(CASE WHEN ci.question_id  = "city" THEN ccd.value  END)  as 'city',
+MAX(CASE WHEN ci.question_id  = "state" THEN ccd.value  END)  as 'state',
+MAX(CASE WHEN ci.question_id  = "company" THEN ccd.value  END)  as 'company'
+
+from collector_customer cc
+inner join collector_customer_detail ccd on ccd.collector_customer_id = cc.id
+inner join custom_inputs ci on ci.id = ccd.input_id
+
+group by id,customer_id
+
+## Queries
+Destroy migration
+DROP TABLE IF EXISTS  data_source_notifications;
+DROP TABLE IF EXISTS  personal_access_tokens;
+DROP TABLE IF EXISTS  password_resets;
+DROP TABLE IF EXISTS  migrations;
+DROP TABLE IF EXISTS  data_source_register_details;
+DROP TABLE IF EXISTS data_source_registers;
+DROP TABLE IF EXISTS leads;
+DROP TABLE IF EXISTS  data_sources;
+DROP TABLE IF EXISTS  failed_jobs;
+DROP TABLE IF EXISTS  branches;
+DROP TABLE IF EXISTS  brands;
+DROP TABLE IF EXISTS  input_fields;
+DROP TABLE IF EXISTS  companies;
+DROP TABLE IF EXISTS  admin_users;
+DROP TABLE IF EXISTS  users;
+
+
+
+SELECT
+
+dsr.id as id_response,
+dsr.date AS 'date'
+,dsr.lead_id AS 'lead'
+-- ,tl.id AS lead_id
+
+,MAX(CASE WHEN dsrt.filed_id  = 4 THEN dsrt.value  END)  as 'bebida',
+MAX(CASE WHEN dsrt.filed_id  = 2 THEN dsrt.value  END)  as 'calificacion',
+MAX(CASE WHEN dsrt.filed_id  = 3 THEN dsrt.value  END)  as 'comida',
+MAX(CASE WHEN dsrt.filed_id  = 1 THEN dsrt.value  END)  as 'company'
+##dsrt.value,
+##dsrt.filed_id
+
+FROM  test_data_source_registers dsr
+INNER JOIN test_data_source_registers_detail dsrt ON dsrt.data_source_id = dsr.id
+GROUP BY dsr.data_source_id, dsr.id
+ORDER BY company
+
+-- test_data_source_registers: Es la tabla donde se guardan los registros para cada datasource
+-- test_data_source_registers_detail: Es la tabla donde se guarda la relación entre pregunta y respuesta
+-- dsrt.filed_id se cambiará por el id de la pregunta en formato texto.
+
+
+
+
+Payload typeform
+{
+  "event_id": "01G2TRZG5DXK5ZTB3T3EJ138WG",
+  "event_type": "form_response",
+  "form_response": {
+    "form_id": "VoTwl2bL",
+    "token": "01G2TRZG5DXK5ZTB3T3EJ138WG",
+    "landed_at": "2022-05-11T23:58:59Z",
+    "submitted_at": "2022-05-11T23:58:59Z",
+    "definition": {
+      "id": "VoTwl2bL",
+      "title": "Formulario de prueba",
+      "fields": [
+        {
+          "id": "M2nndsfc3FQB",
+          "ref": "01FXP39V4J31VBD8FKZQ46KMSA",
+          "type": "short_text",
+          "title": "Nombre",
+          "properties": {}
+        },
+        {
+          "id": "SgnL0POOuw9a",
+          "ref": "64fbc02d-02a8-4385-81f8-24fde17a872f",
+          "type": "short_text",
+          "title": "Apellido",
+          "properties": {}
+        },
+        {
+          "id": "QvMAsWmgAukx",
+          "ref": "3d6d215c-2047-4f3d-a7d9-4c6701985d7c",
+          "type": "email",
+          "title": "Correo electrónico",
+          "properties": {}
+        },
+        {
+          "id": "SvKWBkgaVsY9",
+          "ref": "576ba048-33ae-4b2b-849e-852ea1be5b58",
+          "type": "rating",
+          "title": "Calidad de la comida",
+          "properties": {}
+        },
+        {
+          "id": "TeBfvq76LS67",
+          "ref": "0e123416-f550-4237-9f61-39abe91f83cf",
+          "type": "long_text",
+          "title": "Comentarios",
+          "properties": {}
+        }
+      ]
+    },
+    "answers": [
+      {
+        "type": "text",
+        "text": "Lorem ipsum dolor",
+        "field": {
+          "id": "M2nndsfc3FQB",
+          "type": "short_text",
+          "ref": "01FXP39V4J31VBD8FKZQ46KMSA"
+        }
+      },
+      {
+        "type": "text",
+        "text": "Lorem ipsum dolor",
+        "field": {
+          "id": "SgnL0POOuw9a",
+          "type": "short_text",
+          "ref": "64fbc02d-02a8-4385-81f8-24fde17a872f"
+        }
+      },
+      {
+        "type": "email",
+        "email": "an_account@example.com",
+        "field": {
+          "id": "QvMAsWmgAukx",
+          "type": "email",
+          "ref": "3d6d215c-2047-4f3d-a7d9-4c6701985d7c"
+        }
+      },
+      {
+        "type": "number",
+        "number": 42,
+        "field": {
+          "id": "SvKWBkgaVsY9",
+          "type": "rating",
+          "ref": "576ba048-33ae-4b2b-849e-852ea1be5b58"
+        }
+      },
+      {
+        "type": "text",
+        "text": "Lorem ipsum dolor",
+        "field": {
+          "id": "TeBfvq76LS67",
+          "type": "long_text",
+          "ref": "0e123416-f550-4237-9f61-39abe91f83cf"
+        }
+      }
+    ]
+  }
+}
